@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* DARK (Soft) */
+  body.dark {
+    --bg-base: #0f172a;
+    --bg-tint: rgba(148, 163, 184, 0.03); /* Очень мягкий серо-синий */
+    --text-main: #cbd5e1;
+    --glass-bg: rgba(30, 41, 59, 0.5);
+    --glass-border: rgba(148, 163, 184, 0.1);
+  }
+
+  /* LIGHT (Soft) */
+  body.light {
+    --bg-base: #fafafa;
+    --bg-tint: rgba(148, 163, 184, 0.04); /* Мягкий серый */
+    --text-main: #475569;
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(148, 163, 184, 0.15);
+  }
+
+  /* CYBERPUNK (Muted) */
+  body.cyberpunk {
+    --bg-base: #1c1917;
+    --bg-tint: rgba(234, 179, 8, 0.03); /* Очень тусклый золотой */
+    --text-main: #a8a29e;
+    --glass-bg: rgba(234, 179, 8, 0.05);
+    --glass-border: rgba(234, 179, 8, 0.15);
+  }
+
+  /* PASTEL (Ultra Soft) */
+  body.pastel {
+    --bg-base: #faf5ff;
+    --bg-tint: rgba(168, 85, 247, 0.03); /* Еле заметный фиолетовый */
+    --text-main: #78716c;
+    --glass-bg: rgba(232, 200, 255, 0.3);
+    --glass-border: rgba(232, 200, 255, 0.4);
+  }
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-main);
+  transition: background-color 0.8s ease, color 0.8s ease;
+  position: relative;
+}
+
+/* Мягкий фоновый тинт */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--bg-tint);
+  pointer-events: none;
+  z-index: 0;
+  transition: background 1s ease;
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: all 0.5s ease;
+  color: inherit;
+}
+
+/* Мягкий текст */
+.text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500 {
+  color: inherit !important;
+  opacity: 0.7;
+}
+body {
+  font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  letter-spacing: 0.01em;
+}
+
+/* Делаем заголовки чуть более выразительными, но мягкими */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Manrope', 'Inter', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Делаем мелкий текст более читаемым */
+.text-xs, .text-sm {
+  letter-spacing: 0.02em;
+}
